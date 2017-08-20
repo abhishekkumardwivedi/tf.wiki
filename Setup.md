@@ -1,21 +1,22 @@
-### Setup
+## Setup
 
 `Download NDK -> https://developer.android.com/ndk/index.html`  
 `export NDK_ROOT=/absolute/path/to/NDK/android-ndk-rxxx/`  
   
-Download graphs  
+### Download graphs  
 `mkdir -p ~/graphs`  
 `curl -o ~/graphs/inception.zip \`  
  `https://storage.googleapis.com/download.tensorflow.org/models/inception5h.zip \`  
  `&& unzip ~/graphs/inception.zip -d ~/graphs/inception`  
   
-Compile library  
+### Compile library  
   
 `tensorflow/contrib/makefile/download_dependencies.sh`  
 `tensorflow/contrib/makefile/compile_android_protobuf.sh -c`  
 `make -f tensorflow/contrib/makefile/Makefile TARGET=ANDROID`  
   
-Run the benchmark by pushing both the benchmark and the graph file to your attached Android device:  
+### Run the benchmark  
+By pushing both the benchmark and the graph file to your attached Android device:  
   
 `adb push ~/graphs/inception/tensorflow_inception_graph.pb /data/local/tmp/`  
 `adb push tensorflow/contrib/makefile/gen/bin/benchmark /data/local/tmp/`  
@@ -27,5 +28,5 @@ Run the benchmark by pushing both the benchmark and the graph file to your attac
  `--output_layer="output:0"`  
 `'`  
   
-### Reference  
+## Reference  
 https://github.com/tensorflow/tensorflow/tree/master/tensorflow/contrib/makefile  
